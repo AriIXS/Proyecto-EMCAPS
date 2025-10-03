@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_GET['nombre']) || !isset($_GET['precio']) || !isset($_GET['imagen']) || !isset($_GET['tipo'])) {
-    echo "<script>alert('Faltan datos para confirmar el pedido'); window.location.href = 'menu_cliente.php';</script>";
+    echo "<script>alert('Faltan datos para confirmar el pedido'); window.location.href = 'Menú cliente.php';</script>";
     exit;
 }
 

@@ -4,7 +4,7 @@ session_start();
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol'] !== 'cliente') {
     echo "<script>
         alert('Acceso denegado. Esta página es solo para clientes.');
-        window.location.href = 'Intento chat/Login.php';
+        window.location.href = 'Funciones propuestas/Login.php';
     </script>";
     exit();
 }
