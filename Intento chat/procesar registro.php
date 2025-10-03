@@ -1,13 +1,11 @@
 <?php
 require_once "config.php";
 
-// Captura los datos del formulario
 $nombre = $_POST['nombre'];
 $email = $_POST['email'];
 $clave = password_hash($_POST['clave'], PASSWORD_DEFAULT);
 $rol = 'cliente';
 
-// Verifica si ya existe
 $stmt = $mysqli->prepare("SELECT id FROM usuarios WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
@@ -26,20 +24,18 @@ exit;
 }
 $stmt->close();
 
-// Inserta el nuevo usuario
+// crear el nuevo usuario
 $stmt = $mysqli->prepare("INSERT INTO usuarios (nombre, email, contraseña, rol) VALUES (?, ?, ?, ?)");
 $stmt->bind_param("ssss", $nombre, $email, $clave, $rol);
 $stmt->execute();
 $stmt->close();
-
-// Envía correo de bienvenida con EmailJS desde JS
 ?>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>
     (function() {
-        emailjs.init("fn-X70S7PIiTFtXkk"); // Tu Public Key
+        emailjs.init("fn-X70S7PIiTFtXkk"); //public jey de emailjs
     })();
 
     emailjs.send("service_1wqzw7l", "template_c0rw747", {

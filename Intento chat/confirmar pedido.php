@@ -15,12 +15,11 @@ $stmt->close();
 
 // Enviar correo de confirmación (EmailJS)
 ?>
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 
 <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 <script>
     (function(){
-        emailjs.init("fn-X70S7PIiTFtXkk"); // Reemplaza con tu ID de EmailJS
+        emailjs.init("fn-X70S7PIiTFtXkk"); //public key de emailjs
     })();
 
     emailjs.send("service_1wqzw7l", "template_7o2673k", {

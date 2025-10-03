@@ -9,12 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tipo = $_POST['tipo'] ?? '';
 
     if ($nombre && $precio && $imagen) {
-        // Si no existe el carrito en sesión, lo creamos
         if (!isset($_SESSION['carrito'])) {
             $_SESSION['carrito'] = [];
         }
 
-        // Añadimos el nuevo pedido
+        // para añadir el nuevo pedido
         $_SESSION['carrito'][] = [
             'nombre' => $nombre,
             'precio' => $precio,
@@ -22,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'tipo' => $tipo
         ];
 
-        // Redirigimos al carrito para mostrar los pedidos
+        // ir al carrito para mostrar los pedidos
         header('Location: carrito.php');
         exit;
     } else {

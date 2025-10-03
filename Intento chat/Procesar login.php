@@ -1,11 +1,11 @@
 <?php
-require_once "config.php"; // tu conexión a la base de datos
+require_once "config.php"; //conexión a la base de datos
 session_start();
 
 $usuario = $_POST['usuario'];
 $clave = $_POST['contraseña'];
 
-// Verificar si el correo existe
+// Verificar si el correo ya tiene una cuenta
 $stmt = $mysqli->prepare("SELECT id, nombre, email, contraseña, rol FROM usuarios WHERE email = ?");
 $stmt->bind_param("s", $usuario);
 $stmt->execute();
@@ -45,7 +45,7 @@ if ($usuario_data['rol'] === 'admin') {
         </script>";
     }
 } else {
-    // Usuario no encontrado
+    // Si no tiene una cuenta lo lleva a crear una
     echo "<script>
         alert('Correo no registrado. ¿Quieres crear una cuenta?');
         window.location.href = 'registro.php';

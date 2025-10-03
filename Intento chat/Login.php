@@ -48,7 +48,6 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-  <!-- Formulario estilo Gmail -->
   <main class="login-container">
     <div class="login-header">
       <img src="https://ssl.gstatic.com/accounts/ui/avatar_2x.png" alt="Avatar" />
@@ -57,25 +56,20 @@
     </div>
 
     <form action="Procesar login.php" method="POST">
-      <!-- Usuario -->
       <div class="mb-3">
         <label for="usuario" class="form-label">Correo electrónico</label>
         <input type="email" name="usuario" id="usuario" class="form-control" required placeholder="usuario@ejemplo.com">
       </div>
-
-      <!-- Contraseña -->
       <div class="mb-4">
         <label for="contraseña" class="form-label">Contraseña</label>
         <input type="password" name="contraseña" id="contraseña" class="form-control" required placeholder="••••••••">
       </div>
-
       <div class="d-grid">
         <button type="submit" class="btn btn-primary btn-lg">Iniciar Sesión</button>
       </div>
     </form>
   </main>
 
-  <!-- Footer con redes -->
   <footer class="bg-dark text-white text-center py-4 mt-auto">
     <h5>Síguenos en nuestras redes</h5>
     <div class="mt-3 d-flex justify-content-center gap-3 flex-wrap">
@@ -90,8 +84,6 @@
       </a>
     </div>
   </footer>
-
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
